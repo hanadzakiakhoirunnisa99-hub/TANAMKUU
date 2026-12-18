@@ -1,12 +1,12 @@
 <?php
 
-// Mengambil kata kunci pencarian
+
 $tcari = trim($_POST['tcari'] ?? '');
 
-// Mengambil pesan dari URL
+
 $pesan = $_GET['pesan'] ?? '';
 
-// Mengambil seluruh pengguna beserta jumlah tanamannya
+// ambil seluruh pengguna beserta jumlah tanamannya
 $sql = "SELECT u.*,
         (SELECT COUNT(*) FROM datatanaman d WHERE d.id_user = u.id_user) AS jumlah
         FROM users u";

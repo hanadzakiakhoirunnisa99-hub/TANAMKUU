@@ -1,8 +1,8 @@
 <?php
-// Tanggal hari ini (untuk penanda jatuh tempo)
+//tanggal hari ini (untuk penanda jatuh tempo)
 $hariIni = date('Y-m-d');
 
-// Pembaruan status otomatis: jadwal yang sudah jatuh tempo menjadi "Perlu Disiram"
+//pembaruan status otomatis jatuh tempo "Perlu Disiram"
 $semuaTanaman = $db->show("datatanaman");
 foreach ($semuaTanaman as $t) {
     if ($t['jadwal_berikutnya'] <= $hariIni && $t['status'] !== 'Perlu Disiram') {
@@ -14,7 +14,7 @@ foreach ($semuaTanaman as $t) {
     }
 }
 
-// Mengambil seluruh data tanaman beserta nama pemiliknya
+//data tanaman beserta nama pemiliknya
 $dataTanaman = $db->sql("
     SELECT d.*, u.nama AS pemilik
     FROM datatanaman d
@@ -22,13 +22,13 @@ $dataTanaman = $db->sql("
     ORDER BY d.id_tanaman DESC
 ");
 
-// Menghitung total tanaman
+
 $totalTanaman = count($dataTanaman);
 
-// Mengambil maksimal 6 tanaman terbaru (pas untuk grid 3 kolom)
+
 $tanamanTerbaru = array_slice($dataTanaman, 0, 6);
 
-// Menghitung tanaman yang sudah jatuh tempo dirawat
+
 $totalJatuhTempo = 0;
 foreach ($dataTanaman as $t) {
     if ($t['jadwal_berikutnya'] <= $hariIni) {
@@ -36,10 +36,10 @@ foreach ($dataTanaman as $t) {
     }
 }
 
-// Menghitung total user
+
 $totalUser = $db->countWhere("users", ['role' => 'user']);
 
-// Mengambil nama pengguna dari session
+
 $namaAdmin = $_SESSION['nama'] ?? 'Admin';
 ?>
 

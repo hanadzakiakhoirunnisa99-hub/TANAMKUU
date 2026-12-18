@@ -6,7 +6,7 @@ if ($id > 0 && $id !== (int) $_SESSION['id_user']) {
 
     $u = $db->get("users", ['id_user' => $id]);
 
-    // Hanya pengguna dengan role user yang boleh dihapus
+    //pengguna dengan role user yang boleh dihapus
     if ($u && $u['role'] === 'user') {
 
         // Hapus file gambar milik pengguna
@@ -26,7 +26,7 @@ if ($id > 0 && $id !== (int) $_SESSION['id_user']) {
             }
         }
 
-        // Data tanaman ikut terhapus (ON DELETE CASCADE)
+        //data ikut terhapus (ON DELETE CASCADE)
         $db->del("users", ['id_user' => $id]);
 
         echo "<script>

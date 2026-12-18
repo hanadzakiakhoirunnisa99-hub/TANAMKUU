@@ -5,7 +5,7 @@ $idUser = (int) $_SESSION['id_user'];
 
 if ($id > 0) {
 
-    // Hanya boleh menghapus tanaman milik sendiri
+    //hanya boleh menghapus tanaman milik sendiri
     $db->del("datatanaman", [
         'id_tanaman' => $id,
         'id_user'    => $idUser

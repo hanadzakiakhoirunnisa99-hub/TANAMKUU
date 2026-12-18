@@ -1,18 +1,17 @@
 <?php
-// Mengambil data tanaman milik user yang sedang login
 $dataTanaman = $db->sql("
     SELECT * FROM datatanaman
     WHERE id_user = ?
     ORDER BY jadwal_berikutnya ASC
 ", [$_SESSION['id_user']]);
 
-// Menghitung total tanaman
+// total tanaman
 $totalTanaman = count($dataTanaman);
 
-// Mengambil maksimal 6 jadwal perawatan terdekat (pas untuk grid 3 kolom)
+// 6 jadwal perawatan terdekat
 $tanamanTerdekat = array_slice($dataTanaman, 0, 6);
 
-// Tanggal hari ini (untuk penanda jatuh tempo)
+
 $hariIni = date('Y-m-d');
 
 // Menghitung tanaman yang sudah jatuh tempo dirawat
@@ -23,7 +22,7 @@ foreach ($dataTanaman as $t) {
     }
 }
 
-// Mengambil nama user dari session
+// user dari session
 $namaUser = $_SESSION['nama'] ?? 'Pengguna';
 ?>
 

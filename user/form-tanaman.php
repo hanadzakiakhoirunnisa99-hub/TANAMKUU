@@ -2,7 +2,7 @@
 $idUser = (int) $_SESSION['id_user'];
 $hariIni = date('Y-m-d');
 
-// User hanya boleh menambah tanaman (edit hanya oleh Admin)
+// User hanya boleh menambah tanaman edit hanya oleh Admin
 if (!empty($_GET['id'])) {
     echo "<script>
         window.location.href = './?page=tanaman';
@@ -10,7 +10,7 @@ if (!empty($_GET['id'])) {
     exit;
 }
 
-// Daftar gambar yang tersedia di folder assets/img2/ (tanpa upload)
+// gambar assets/img2/ 
 $folderGambar = __DIR__ . '/../assets/img2/';
 $daftarGambar = [];
 if (is_dir($folderGambar)) {
@@ -39,16 +39,16 @@ if (isset($_POST['csimpan'])) {
         $pesanError = "Jadwal berikutnya tidak boleh sebelum tanggal terakhir dirawat.";
     }
 
-    // Pastikan gambar berasal dari folder assets/img2/
+    
     $namaGambar = '';
     if ($tgambar !== '' && in_array($tgambar, $daftarGambar, true)) {
         $namaGambar = $tgambar;
     }
 
-    // Simpan data jika tidak ada kesalahan
+    
     if (empty($pesanError)) {
 
-        // Status ditentukan otomatis dari jadwal
+        
         $status = ($tjadwal <= $hariIni) ? 'Perlu Disiram' : 'Sudah Dirawat';
 
         $isiData = [

@@ -4,42 +4,42 @@ $p = $_GET['page'] ?? '';
 
 switch ($p) {
 
-    // Halaman data tanaman
+    // data tanaman
     case 'tanaman':
 
         require_once 'tanaman.php';
 
         break;
 
-       // Form tambah dan edit tanaman
+       //tambah dan edit tanaman
     case 'tambah-tanaman':
 
         require_once 'form-tanaman.php';
 
         break;
         
-    // Proses hapus tanaman
+    //hapus tanaman
     case 'hapus-tanaman':
 
         require_once 'del-tanaman.php';
 
         break;
 
-    // Halaman kategori tanaman
+    // perawatan tanaman
     case 'perawatan':
         
         require_once 'perawatan.php';
 
         break;
 
-    // Halaman data pengguna
+    //data pengguna
     case 'pengguna':
 
         require_once 'pengguna.php';
 
         break;
 
-    // Proses hapus pengguna
+    //hapus pengguna
     case 'hapus-pengguna':
 
         require_once 'del-pengguna.php';
@@ -47,7 +47,7 @@ switch ($p) {
         break;
 
 
-    // Halaman dashboard
+    //dashboard
     default:
 
         require_once 'dashboard.php';

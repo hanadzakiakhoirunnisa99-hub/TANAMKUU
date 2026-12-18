@@ -2,7 +2,7 @@
 
 $hariIni = date('Y-m-d');
 
-// Pembaruan status otomatis: jadwal yang sudah jatuh tempo menjadi "Perlu Disiram"
+// jatuh tempo menjadi "Perlu Disiram"
 $semuaTanaman = $db->show("datatanaman");
 foreach ($semuaTanaman as $t) {
     if ($t['jadwal_berikutnya'] <= $hariIni && $t['status'] !== 'Perlu Disiram') {
@@ -14,14 +14,14 @@ foreach ($semuaTanaman as $t) {
     }
 }
 
-// Mengambil kata kunci pencarian dan filter
+//
 $tcari   = trim($_POST['tcari'] ?? '');
 $fjenis  = $_POST['fjenis'] ?? '';
 $fstatus = $_POST['fstatus'] ?? '';
 
 $pesan = $_GET['pesan'] ?? '';
 
-// Mengambil seluruh data tanaman beserta nama pemilik
+//seluruh data tanaman beserta nama pemilik
 $sql = "
     SELECT d.*, u.nama AS pemilik
     FROM datatanaman d
@@ -54,7 +54,7 @@ $sql .= " ORDER BY d.id_tanaman DESC";
 
 $data = $db->sql($sql, $params);
 
-// Menghitung tanaman yang perlu dirawat (pengingat jatuh tempo)
+//(pengingat jatuh tempo)
 $jumlahPerlu = $db->countWhere("datatanaman", ['status' => 'Perlu Disiram']);
 
 ?>
