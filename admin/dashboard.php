@@ -1,8 +1,6 @@
 <?php
-//tanggal hari ini (untuk penanda jatuh tempo)
 $hariIni = date('Y-m-d');
 
-//pembaruan status otomatis jatuh tempo "Perlu Disiram"
 $semuaTanaman = $db->show("datatanaman");
 foreach ($semuaTanaman as $t) {
     if ($t['jadwal_berikutnya'] <= $hariIni && $t['status'] !== 'Perlu Disiram') {
@@ -14,7 +12,6 @@ foreach ($semuaTanaman as $t) {
     }
 }
 
-//data tanaman beserta nama pemiliknya
 $dataTanaman = $db->sql("
     SELECT d.*, u.nama AS pemilik
     FROM datatanaman d

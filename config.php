@@ -132,7 +132,7 @@ class Database
         return (int) $query->fetchColumn();
     }
 
-    // Menghapus data
+    //menghapus data
     public function del($tabel, $where)
     {
         $table = $this->validName($tabel);
@@ -148,7 +148,7 @@ class Database
         return $query->rowCount();
     }
 
-    // Menambahkan data
+    //menambahkan data
     public function insert($table, $data = [])
     {
         try {
@@ -183,7 +183,7 @@ class Database
         }
     }
 
-    // Memperbarui data
+    //memperbarui data
     public function save($tabel, $setvals = [], $condition = [])
     {
         try {

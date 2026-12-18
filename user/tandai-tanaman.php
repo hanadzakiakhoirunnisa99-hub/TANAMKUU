@@ -15,7 +15,7 @@ if ($id > 0) {
 
         $hariIni = date('Y-m-d');
 
-        // Jeda perawatan = selisih tanggal terakhir dan jadwal berikutnya
+        //jeda perawatan = selisih tanggal terakhir dan jadwal berikutnya
         $tglTerakhir = new DateTime($d['tanggal_terakhir']);
         $tglJadwal   = new DateTime($d['jadwal_berikutnya']);
         $jeda = (int) $tglTerakhir->diff($tglJadwal)->days;

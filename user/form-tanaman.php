@@ -2,7 +2,7 @@
 $idUser = (int) $_SESSION['id_user'];
 $hariIni = date('Y-m-d');
 
-// User hanya boleh menambah tanaman edit hanya oleh Admin
+//user hanya boleh menambah tanaman edit hanya oleh Admin
 if (!empty($_GET['id'])) {
     echo "<script>
         window.location.href = './?page=tanaman';

@@ -4,7 +4,7 @@ $id = $_GET['id'] ?? '';
 $data = [];
 
 if (!empty($id)) {
-    // Admin boleh mengedit tanaman milik siapa saja
+    //admin boleh mengedit tanaman milik siapa saja
     $data = $db->get("datatanaman", ['id_tanaman' => $id]);
 
     if (!$data) {
@@ -16,13 +16,13 @@ if (!empty($id)) {
     }
 }
 
-// Tambah baru otomatis milik Admin yang login; edit tetap pemilik aslinya
+//tambah otomatis milik Admin yang login; edit tetap pemilik aslinya
 $idAdminLogin = (int) ($_SESSION['id_user'] ?? 0);
 $idPemilik = empty($id) ? $idAdminLogin : (int) ($data['id_user'] ?? $idAdminLogin);
 $infoPemilik = $db->get("users", ['id_user' => $idPemilik]);
 $namaPemilik = $infoPemilik['nama'] ?? 'Admin';
 
-// Daftar gambar dari folder assets/img2/ (tanpa upload)
+//gambar dari folder assets/img2/ (tanpa upload)
 $folderGambar = __DIR__ . '/../assets/img2/';
 $daftarGambar = [];
 if (is_dir($folderGambar)) {

@@ -3,7 +3,7 @@
 $idUser = (int) $_SESSION['id_user'];
 $hariIni = date('Y-m-d');
 
-// Pembaruan status otomatis: jadwal yang sudah jatuh tempo menjadi "Perlu Disiram"
+//status otomatis jadwal yang sudah jatuh tempo menjadi "Perlu Disiram"
 $semuaTanaman = $db->getWhere("datatanaman", ['id_user' => $idUser]);
 
 foreach ($semuaTanaman as $t) {

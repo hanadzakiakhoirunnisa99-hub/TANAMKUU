@@ -22,7 +22,7 @@ foreach ($dataTanaman as $t) {
     }
 }
 
-// user dari session
+
 $namaUser = $_SESSION['nama'] ?? 'Pengguna';
 ?>
 

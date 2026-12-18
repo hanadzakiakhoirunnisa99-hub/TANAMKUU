@@ -9,7 +9,7 @@ if ($id > 0 && $id !== (int) $_SESSION['id_user']) {
     //pengguna dengan role user yang boleh dihapus
     if ($u && $u['role'] === 'user') {
 
-        // Hapus file gambar milik pengguna
+        //hapus
         $folderGambar = __DIR__ . '/../assets/img2/';
 
         $tanaman = $db->getWhere("datatanaman", ['id_user' => $id]);
